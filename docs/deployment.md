@@ -52,9 +52,26 @@ Browser → Vercel (Next.js FE) → Railway (Laravel API) → Neon (PostgreSQL)
 
 ## Langkah 2 — Railway (Backend)
 
+> **Penting — builder Railpack:** Railway sekarang memakai **Railpack** sebagai builder default (bukan Nixpacks).
+> Railpack yang build dari **root repo** akan gagal dengan error *"no project to build"* karena project Laravel
+> ada di subfolder `backend/`, dan Railpack **tidak** membaca `backend/nixpacks.toml` dari root.
+> Dua lapis konfigurasi di bawah menyelesaikannya.
+
 1. **New Project → Deploy from GitHub repo** → pilih `IlamHM/minishop`.
-2. Di **Settings → Source**, set **Root Directory** = `backend`.
-3. Railway otomatis mendeteksi `backend/nixpacks.toml` (PHP 8.3, composer install no-dev, config/route/view cache, start `migrate --force && artisan serve`).
+2. **WAJIB — Root Directory:** di **Settings → Source**, set **Root Directory** = `backend`.
+   Dengan ini Railpack build dari `backend/`, autodeteksi Laravel, dan menyediakan PHP sesuai `composer.json`
+   (`"require": { "php": "^8.3" }`). **Penyebab umum error PHP 8.2 + pint:** root directory tidak diset sehingga
+   Railpack autodetect dari root / memakai PHP default yang lebih tua — pastikan setting ini benar.
+3. **Safety net — `railway.toml` di root repo** (sudah ada di repo): Railway membaca file ini dari root
+   apa pun builder-nya. Isinya `buildCommand`/`startCommand` eksplisit dengan `cd backend`, sehingga deploy
+   tetap bekerja walau build berjalan dari root repo. Isi penting:
+   - **Build:** `composer install --no-dev --optimize-autoloader` → dev tools (`laravel/pint`, phpunit) **tidak**
+     di-install di production; constraint PHP-nya tidak memblokir build. Lalu `config:cache`, `route:cache`, `view:cache`.
+   - **Start:** `php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=$PORT`
+     (migrate idempotent — aman diulang tiap deploy).
+   > Catatan: `backend/nixpacks.toml` tetap dipertahankan sebagai fallback bila service dikonfigurasi
+   > memakai builder Nixpacks (Settings → Build → Builder = Nixpacks). Keduanya konsisten: PHP 8.3,
+   > install `--no-dev`, cache config/route/view, start migrate + serve.
 4. Set env vars di **Variables**:
 
    | Key | Value |
@@ -124,6 +141,8 @@ Browser → Vercel (Next.js FE) → Railway (Laravel API) → Neon (PostgreSQL)
 | FE menampilkan data mock | `NEXT_PUBLIC_USE_MOCK` belum `false`, atau `NEXT_PUBLIC_API_URL` salah → redeploy Vercel |
 | 500 di `/api/*` | Cek Railway logs; umumnya `APP_KEY` kosong atau `DB_*` salah |
 | Migration gagal saat start | `DB_SSLMODE` bukan `require`, atau connection string Neon salah |
+| Build gagal: *"no project to build"* | Railpack build dari root repo → set **Root Directory = `backend`** (atau pastikan `railway.toml` root ter-commit) |
+| Build gagal: pint butuh PHP 8.3 / PHP 8.2 ter-install | Root directory tidak diset `backend` (Railpack autodetect PHP salah), atau `composer.json` `require.php` belum `^8.3`. Fix: set Root Directory + pastikan install `--no-dev` (pint tidak di-install di production) |
 
 ---
 

@@ -1,0 +1,24 @@
+# Railway deployment config — MiniShop backend (monorepo root).
+# Railway membaca file ini dari ROOT repo, apa pun builder-nya (Railpack/Nixpacks).
+# Karena project Laravel ada di backend/, arahkan Railpack ke subfolder tersebut
+# lewat buildCommand/startCommand eksplisit — tidak bergantung pada autodeteksi
+# root repo (yang gagal: "no project to build" di monorepo root).
+#
+# PENTING: tetap set Root Directory = "backend" di Railway dashboard
+# (Settings → Source) sebagai pendekatan utama. File ini safety net agar build
+# tetap bekerja jika deploy jalan dari root repo.
+
+[build]
+# Jalankan composer dari backend/ dengan install production-only:
+# --no-dev  -> laravel/pint dsb (require-dev) tidak ikut ter-install,
+#              sehingga constraint PHP-nya tidak memblokir build.
+# PHP >= 8.3 tetap dibutuhkan (Laravel 12 + fix require.php oleh backend track).
+buildCommand = "cd backend && composer install --no-dev --optimize-autoloader --no-interaction --no-progress && php artisan config:cache && php artisan route:cache && php artisan view:cache"
+
+[deploy]
+# Migrate (idempotent) lalu serve. $PORT diisi otomatis oleh Railway.
+startCommand = "cd backend && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"
+
+# Restart policy: service wajib hidup terus; restart otomatis jika crash.
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
