@@ -13,11 +13,11 @@
 # --no-dev  -> laravel/pint dsb (require-dev) tidak ikut ter-install,
 #              sehingga constraint PHP-nya tidak memblokir build.
 # PHP >= 8.3 tetap dibutuhkan (Laravel 12 + fix require.php oleh backend track).
-buildCommand = "cd backend && composer install --no-dev --optimize-autoloader --no-interaction --no-progress && php artisan config:cache && php artisan route:cache && php artisan view:cache"
+buildCommand = "composer install --no-dev --optimize-autoloader --no-interaction --no-progress && php artisan config:cache && php artisan route:cache && php artisan view:cache"
 
 [deploy]
 # Migrate (idempotent) lalu serve. $PORT diisi otomatis oleh Railway.
-startCommand = "cd backend && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"
+startCommand = "php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"
 
 # Restart policy: service wajib hidup terus; restart otomatis jika crash.
 restartPolicyType = "ON_FAILURE"
