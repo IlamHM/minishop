@@ -66,7 +66,7 @@ Browser → Vercel (Next.js FE) → Railway (Laravel API) → Neon (PostgreSQL)
    apa pun builder-nya. Isinya `buildCommand`/`startCommand` eksplisit dengan `cd backend`, sehingga deploy
    tetap bekerja walau build berjalan dari root repo. Isi penting:
    - **Build:** `composer install --no-dev --optimize-autoloader` → dev tools (`laravel/pint`, phpunit) **tidak**
-     di-install di production; constraint PHP-nya tidak memblokir build. Lalu `config:cache`, `route:cache`, `view:cache`.
+     di-install di production; constraint PHP-nya tidak memblokir build. Lalu `config:cache` dan `route:cache`.
    - **Start:** `php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=$PORT`
      (migrate idempotent — aman diulang tiap deploy).
    > Catatan: `backend/nixpacks.toml` tetap dipertahankan sebagai fallback bila service dikonfigurasi
