@@ -4,7 +4,15 @@ Study case technical test: aplikasi katalog produk + keranjang belanja (cart) fu
 
 ---
 
-## 1. Tech Stack & Alasan
+## 1. Preview
+
+| Landing Page | Catalog Page |
+|---|---|
+| ![Landing Page — MiniShop](docs/screenshots/landing.png) | ![Catalog Page — grid produk, filter kategori, infinite scroll](docs/screenshots/catalog.png) |
+
+---
+
+## 2. Tech Stack & Alasan
 
 | Bagian | Pilihan | Alasan singkat |
 |---|---|---|
@@ -15,7 +23,7 @@ Study case technical test: aplikasi katalog produk + keranjang belanja (cart) fu
 | UI/UX | **Tailwind CSS + Lenis** | Styling cepat + smooth scrolling (sesuai requirement) |
 | E2E Test | **Playwright** | Test end-to-end real browser |
 
-## 2. Cara Menjalankan Lokal
+## 3. Cara Menjalankan Lokal
 
 ### Backend (port 8000)
 
@@ -55,7 +63,7 @@ Kredensial diambil dari env `ADMIN_EMAIL` / `ADMIN_PASSWORD` (default dev sepert
 
 Set `NEXT_PUBLIC_USE_MOCK=true` di `.env.local` agar frontend memakai data mock lokal (tanpa perlu backend berjalan) — berguna untuk demo UI cepat. Default `false` (tersambung ke backend `NEXT_PUBLIC_API_URL`).
 
-## 3. Endpoint API
+## 4. Endpoint API
 
 Base URL: `http://localhost:8000/api`. Detail lengkap: [`docs/api-contract.md`](docs/api-contract.md).
 
@@ -92,7 +100,7 @@ POST /api/orders
 
 Format error seragam: `{ "error": { "code": "...", "message": "...", "details": { ... } } }` — kode: `400 BAD_REQUEST`, `401 UNAUTHORIZED`, `403 FORBIDDEN`, `404 NOT_FOUND`, `409 INSUFFICIENT_STOCK`, `422 VALIDATION_ERROR`.
 
-## 4. Struktur Folder
+## 5. Struktur Folder
 
 ```
 ATG/
@@ -101,7 +109,7 @@ ATG/
 └── docs/        # PRD, arsitektur, kontrak API, test plan, task breakdown
 ```
 
-## 5. Testing (E2E Playwright)
+## 6. Testing (E2E Playwright)
 
 ```powershell
 cd frontend
@@ -111,7 +119,7 @@ npx playwright test --workers=1
 
 > **Wajib serial (`--workers=1`)**: test melakukan reset DB via `migrate:fresh --seed`; paralel akan kena SQLite lock. Backend & frontend harus berjalan saat test. Lihat [`docs/test-plan.md`](docs/test-plan.md) untuk daftar skenario.
 
-## 6. Known Limitations
+## 7. Known Limitations
 
 - **F-01 (clamping limit)**: query `limit=0` atau non-numerik (mis. `abc`) di-clamp ke `1`, bukan ditolak `422` — by design (permissive clamping).
 - **403 non-admin tidak teruji E2E**: hanya ada satu user seeded (admin), tidak ada akun non-admin untuk memicu 403 di test end-to-end.
@@ -121,10 +129,10 @@ npx playwright test --workers=1
 - **Infinite scroll multi-page**: E2E scroll multi-halaman dicatat sebagai future work di `docs/test-plan.md`.
 - **Deployment belum dilakukan**: opsional (nilai plus) — fase 7; project diprioritaskan jalan lokal.
 
-## 7. Dokumentasi Lain
+## 8. Dokumentasi Lain
 
 - [`docs/PRD.md`](docs/PRD.md) — requirement & deliverables
 - [`docs/architecture.md`](docs/architecture.md) — desain arsitektur
 - [`docs/api-contract.md`](docs/api-contract.md) — kontrak API lengkap
 - [`docs/test-plan.md`](docs/test-plan.md) — rencana & skenario test
-- [`AI_USAGE.md`](docs/AI_USAGE.md) — dokumentasi penggunaan AI coding tools
+- [`docs/AI_USAGE.md`](docs/AI_USAGE.md) — dokumentasi penggunaan AI coding tools
