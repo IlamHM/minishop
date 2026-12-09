@@ -64,3 +64,31 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+---
+
+## Deployment (Railway + Neon PostgreSQL)
+
+Lokal dev tetap memakai SQLite (default `.env`). Untuk production di Railway dengan database Neon PostgreSQL:
+
+### Requirement
+- PHP extension `pdo_pgsql` dan `pgsql` harus aktif di environment deploy (`ext-pgsql`). Tidak ada package Composer tambahan yang diperlukan — Laravel sudah mendukung driver `pgsql` via PDO.
+- Di Railway (Nixpacks) extension ini biasanya sudah tersedia; jika build gagal, tambahkan `pdo_pgsql` ke daftar PHP extensions di setting provider.
+
+### Environment variables (production)
+```
+DB_CONNECTION=pgsql
+DB_HOST=<host>.neon.tech
+DB_PORT=5432
+DB_DATABASE=<db-name>
+DB_USERNAME=<db-user>
+DB_PASSWORD=<db-password>
+DB_SSLMODE=require
+```
+Neon mewajibkan SSL; `config/database.php` membaca `DB_SSLMODE` (default `prefer`), jadi set `require` di production.
+
+### Migrate di production
+```
+php artisan migrate --force
+```
+Migration bersifat dual-DB: SQLite lokal dan PostgreSQL production menghasilkan skema yang setara.
