@@ -1,0 +1,57 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+ui-debug.log*
+database-debug.log*
+
+# env files — secrets must never be committed
+.env*
+!.env.example
+
+# AI session-internal logs (local-only, intentionally not tracked)
+docs/CHANGELOG_AI.md
+docs/guides/CONTEXTS_B_C_D.md
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local-only maintainer session history (not shipped in the template)
+docs/CHANGELOG_AI.md
+docs/guides/CONTEXTS_B_C_D.md
+
+# NOTE: components.json MUST be committed (shadcn preset config, Section 2.6)
+.tmp/  
+*_out.txt  
+log*.txt  
+.clinerules
