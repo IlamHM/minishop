@@ -1,14 +1,19 @@
 # MiniShop — Product Catalog & Cart
 
-Study case technical test: aplikasi katalog produk + keranjang belanja (cart) full-stack. Customer dapat browse/search/filter produk, mengelola cart, dan checkout (membuat Order + mengurangi stok). Admin dapat login untuk CRUD produk dan melihat daftar/detail order.
+MiniShop adalah aplikasi katalog produk + keranjang belanja (cart) full-stack. Customer dapat browse/search/filter produk, mengelola cart, dan checkout (membuat Order + mengurangi stok); admin dapat login untuk CRUD produk dan melihat daftar/detail order.
+
+**Live Demo:** [minishop-ol-test.vercel.app](https://minishop-ol-test.vercel.app/) · **API:** [minishop-production-0085c619.up.railway.app](https://minishop-production-0085c619.up.railway.app)
 
 ---
 
 ## 1. Preview
 
-| Landing Page | Catalog Page |
-|---|---|
-| ![Landing Page — MiniShop](docs/screenshots/landing.png) | ![Catalog Page — grid produk, filter kategori, infinite scroll](docs/screenshots/catalog.png) |
+<table>
+  <tr>
+    <td><img src="docs/screenshots/landing.png" alt="Landing Page — MiniShop" height="320"></td>
+    <td><img src="docs/screenshots/catalog.png" alt="Catalog Page — grid produk, filter kategori, infinite scroll" height="320"></td>
+  </tr>
+</table>
 
 ---
 
@@ -125,9 +130,7 @@ npx playwright test --workers=1
 - **403 non-admin tidak teruji E2E**: hanya ada satu user seeded (admin), tidak ada akun non-admin untuk memicu 403 di test end-to-end.
 - **Logout endpoint ditunda**: `POST /api/auth/logout` tidak diimplementasikan (keputusan PM); logout FE = hapus token dari `localStorage`.
 - **Halaman checkout/success bergantung sessionStorage**: tidak ada endpoint publik `GET /orders/:id`, jadi ringkasan order disimpan snapshot di sessionStorage. Refresh halaman sukses tanpa sesi menampilkan empty state.
-- **CI workflow belum aktif**: konfigurasi ada, tapi baru berjalan setelah repo di-push ke remote.
 - **Infinite scroll multi-page**: E2E scroll multi-halaman dicatat sebagai future work di `docs/test-plan.md`.
-- **Deployment belum dilakukan**: opsional (nilai plus) — fase 7; project diprioritaskan jalan lokal.
 
 ## 8. Dokumentasi Lain
 
