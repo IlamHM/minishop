@@ -127,4 +127,4 @@ npx playwright test --workers=1
 - [`docs/architecture.md`](docs/architecture.md) — desain arsitektur
 - [`docs/api-contract.md`](docs/api-contract.md) — kontrak API lengkap
 - [`docs/test-plan.md`](docs/test-plan.md) — rencana & skenario test
-- [`AI_USAGE.md`](AI_USAGE.md) — dokumentasi penggunaan AI coding tools
+- [`AI_USAGE.md`](docs/AI_USAGE.md) — dokumentasi penggunaan AI coding tools
